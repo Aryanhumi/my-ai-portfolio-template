@@ -1,6 +1,6 @@
 # My AI Portfolio
 # APP URL
-**github-template-44110078 ∙ main ∙ 4.mini-project/app.py**
+**https://app-template-44110078-4ygqlhrpuj6u7y8qyjssyf.streamlit.app/**
 
 **Name:** 
 **Course:** T.I.M.E. Generative AI Module
