@@ -55,10 +55,11 @@ def get_active_groq_model(client: Groq) -> str:
 
 
 def load_prompt(filename: str) -> str:
-  prompt_path = Path("prompts") / filename
+  prompt_path = Path(__file__).resolve().parent / "prompts" / filename
   if prompt_path.exists():
     return prompt_path.read_text(encoding="utf-8")
   return ""
+
 
 
 def validate_and_process_inventory(
