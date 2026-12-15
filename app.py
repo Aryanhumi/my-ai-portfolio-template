@@ -7,7 +7,6 @@ import streamlit as st
 from dotenv import load_dotenv
 from groq import Groq
 
-
 load_dotenv()
 
 REQUIRED_COLUMNS = [
@@ -20,8 +19,6 @@ REQUIRED_COLUMNS = [
     "unit_cost",
 ]
 
-MODEL_NAME = "llama-3.1-8b-instant"
-
 
 def get_groq_api_key() -> str | None:
   try:
@@ -30,6 +27,31 @@ def get_groq_api_key() -> str | None:
   except Exception:
     pass
   return os.getenv("GROQ_API_KEY")
+
+
+def get_active_groq_model(client: Groq) -> str:
+  available = [m.id for m in client.models.list().data]
+  preferred = [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "qwen/qwen3-32b",
+      "llama-3.3-70b-versatile",
+      "llama-3.1-8b-instant",
+      "meta-llama/llama-4-scout-17b-16e-instruct",
+  ]
+  for candidate in preferred:
+    if candidate in available:
+      return candidate
+  for mid in available:
+    if not any(
+        skip in mid.lower()
+        for skip in ["whisper", "guard", "tts", "playai", "orpheus", "safeguard"]
+    ):
+      return mid
+  raise RuntimeError(
+      f"No active chat models are enabled on your Groq key. Models visible: {available}. "
+      "Check console.groq.com -> Settings -> Limits -> Model Limits to enable a model."
+  )
 
 
 def load_prompt(filename: str) -> str:
@@ -128,10 +150,9 @@ def format_exact_item_block(supplier_df: pd.DataFrame) -> str:
 
 
 def generate_supplier_email(
-    client: Groq, supplier: str, supplier_df: pd.DataFrame
+    client: Groq, supplier: str, supplier_df: pd.DataFrame, model_name: str
 ) -> dict:
   system_prompt = load_prompt("supplier_email_prompt.txt")
-  # Send ONLY needed fields for this single supplier (never the whole CSV)
   minimal_items = supplier_df[[
       "sku",
       "product_name",
@@ -147,7 +168,7 @@ def generate_supplier_email(
   )
 
   response = client.chat.completions.create(
-      model=MODEL_NAME,
+      model=model_name,
       messages=[
           {"role": "system", "content": system_prompt},
           {"role": "user", "content": user_prompt},
@@ -176,7 +197,9 @@ def generate_supplier_email(
   }
 
 
-def generate_priority_summary(client: Groq, flagged_df: pd.DataFrame) -> str:
+def generate_priority_summary(
+    client: Groq, flagged_df: pd.DataFrame, model_name: str
+) -> str:
   system_prompt = load_prompt("priority_summary_prompt.txt")
   minimal_summary_rows = flagged_df[[
       "sku",
@@ -190,7 +213,7 @@ def generate_priority_summary(client: Groq, flagged_df: pd.DataFrame) -> str:
   ]].to_dict(orient="records")
 
   response = client.chat.completions.create(
-      model=MODEL_NAME,
+      model=model_name,
       messages=[
           {"role": "system", "content": system_prompt},
           {"role": "user", "content": json.dumps(minimal_summary_rows)},
@@ -291,18 +314,26 @@ if uploaded_file is not None:
     if st.button("Generate AI Priority Summary & Supplier Emails", type="primary"):
       try:
         client = Groq(api_key=api_key)
+        active_model = get_active_groq_model(client)
+        st.caption(f"Active Groq model used: `{active_model}`")
+
         with st.spinner("Generating priority summary and supplier drafts..."):
-          summary_text = generate_priority_summary(client, flagged_df)
+          summary_text = generate_priority_summary(
+              client, flagged_df, active_model
+          )
           st.markdown("### Priority Summary")
           st.markdown(summary_text)
 
           st.markdown("### Supplier Purchase Request Drafts (JSON & Preview)")
           for supplier, group_df in flagged_df.groupby("supplier"):
-            # Responsible AI check: verify group contains only this supplier
             assert (group_df["supplier"] == supplier).all()
-            email_json = generate_supplier_email(client, str(supplier), group_df)
+            email_json = generate_supplier_email(
+                client, str(supplier), group_df, active_model
+            )
 
-            with st.expander(f"Supplier: {supplier} ({len(group_df)} item(s))", expanded=True):
+            with st.expander(
+                f"Supplier: {supplier} ({len(group_df)} item(s))", expanded=True
+            ):
               st.markdown(f"**Subject:** {email_json['subject']}")
               st.text_area(
                   f"Draft Email Body ({supplier})",
