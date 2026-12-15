@@ -2,7 +2,8 @@
 
 A Streamlit web application powered by **Pandas** and the **Groq API** that identifies low-stock inventory items, computes exact reorder quantities and INR costs deterministically, generates an urgency priority summary, and drafts supplier-specific purchase request emails in structured JSON.
 
-**Live App:** https://inventory-reorder-advisor-c6ccrpjusx5if8p8sncrnw.streamlit.app/
+**Live App:**
+**https://app-template-44110078-4ygqlhrpuj6u7y8qyjssyf.streamlit.app/**
 
 ---
 
