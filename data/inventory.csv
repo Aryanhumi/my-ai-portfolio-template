@@ -1,1 +1,77 @@
 
+sku,product_name,supplier,stock_on_hand,avg_daily_sales,lead_time_days,unit_cost
+SKU1001,Rice Bag 10kg - Variant 1,Bharat Home & Mart Supply,24,1.2,5,777
+SKU1002,Sunflower Oil 1L - Variant 1,Deccan Daily Essentials,48,3.2,3,138
+SKU1003,Toor Dal 1kg - Variant 1,Eastern Packaging & Goods,27,9.1,5,138
+SKU1004,Bath Soap Pack - Variant 1,Apex Wholesale Traders,100,5.6,2,56
+SKU1005,Detergent Powder 1kg - Variant 1,Bharat Home & Mart Supply,76,4.0,10,134
+SKU1006,Toothpaste 150g - Variant 1,Deccan Daily Essentials,38,7.7,7,57
+SKU1007,Tea Dust 500g - Variant 1,Eastern Packaging & Goods,16,2.1,2,107
+SKU1008,Biscuit Family Pack - Variant 1,Apex Wholesale Traders,44,3.4,7,67
+SKU1009,Dishwash Gel 500ml - Variant 1,Bharat Home & Mart Supply,25,8.5,5,93
+SKU1010,Notebook A4 - Variant 1,Deccan Daily Essentials,25,0.0,3,68
+SKU1011,Rice Bag 10kg - Variant 2,Eastern Packaging & Goods,54,4.2,7,692
+SKU1012,Sunflower Oil 1L - Variant 2,Apex Wholesale Traders,12,11.6,3,155
+SKU1013,Toor Dal 1kg - Variant 2,Bharat Home & Mart Supply,33,3.7,2,188
+SKU1014,Bath Soap Pack - Variant 2,Deccan Daily Essentials,75,5.0,5,73
+SKU1015,Detergent Powder 1kg - Variant 2,Eastern Packaging & Goods,28,9.4,5,142
+SKU1016,Toothpaste 150g - Variant 2,Apex Wholesale Traders,32,2.3,10,81
+SKU1017,Tea Dust 500g - Variant 2,Bharat Home & Mart Supply,51,4.3,3,144
+SKU1018,Biscuit Family Pack - Variant 2,Deccan Daily Essentials,5,5.8,2,49
+SKU1019,Dishwash Gel 500ml - Variant 2,Eastern Packaging & Goods,61,3.4,7,112
+SKU1020,Notebook A4 - Variant 2,Apex Wholesale Traders,49,2.9,5,76
+SKU1021,Rice Bag 10kg - Variant 3,Bharat Home & Mart Supply,6,6.3,3,615
+SKU1022,Sunflower Oil 1L - Variant 3,Deccan Daily Essentials,78,5.2,2,164
+SKU1023,Toor Dal 1kg - Variant 3,Eastern Packaging & Goods,92,4.6,10,151
+SKU1024,Bath Soap Pack - Variant 3,Apex Wholesale Traders,44,8.9,7,98
+SKU1025,Detergent Powder 1kg - Variant 3,Bharat Home & Mart Supply,-4,3.5,5,129
+SKU1026,Toothpaste 150g - Variant 3,Deccan Daily Essentials,34,3.1,3,94
+SKU1027,Tea Dust 500g - Variant 3,Eastern Packaging & Goods,8,8.2,2,176
+SKU1028,Biscuit Family Pack - Variant 3,Apex Wholesale Traders,63,4.5,5,54
+SKU1029,Dishwash Gel 500ml - Variant 3,Bharat Home & Mart Supply,88,5.5,7,121
+SKU1030,Notebook A4 - Variant 3,Deccan Daily Essentials,51,10.2,7,89
+SKU1031,Rice Bag 10kg - Variant 4,Eastern Packaging & Goods,39,2.6,3,740
+SKU1032,Sunflower Oil 1L - Variant 4,Apex Wholesale Traders,71,4.8,10,149
+SKU1033,Toor Dal 1kg - Variant 4,Bharat Home & Mart Supply,11,11.1,3,167
+SKU1034,Bath Soap Pack - Variant 4,Deccan Daily Essentials,55,3.9,5,115
+SKU1035,Detergent Powder 1kg - Variant 4,Eastern Packaging & Goods,33,1.8,2,158
+SKU1036,Toothpaste 150g - Variant 4,Apex Wholesale Traders,21,7.1,5,103
+SKU1037,Tea Dust 500g - Variant 4,Bharat Home & Mart Supply,94,5.9,7,192
+SKU1038,Biscuit Family Pack - Variant 4,Deccan Daily Essentials,42,3.5,3,38
+SKU1039,Dishwash Gel 500ml - Variant 4,Eastern Packaging & Goods,45,9.0,7,134
+SKU1040,Notebook A4 - Variant 4,Apex Wholesale Traders,105,5.3,10,62
+SKU1041,Rice Bag 10kg - Variant 5,Bharat Home & Mart Supply,28,2.2,2,810
+SKU1042,Sunflower Oil 1L - Variant 5,Deccan Daily Essentials,19,6.4,5,127
+SKU1043,Toor Dal 1kg - Variant 5,Eastern Packaging & Goods,67,4.2,3,179
+SKU1044,Bath Soap Pack - Variant 5,Apex Wholesale Traders,84,5.6,7,88
+SKU1045,Detergent Powder 1kg - Variant 5,Bharat Home & Mart Supply,9,9.5,3,116
+SKU1046,Toothpaste 150g - Variant 5,Deccan Daily Essentials,46,3.3,5,71
+SKU1047,Tea Dust 500g - Variant 5,Eastern Packaging & Goods,112,5.6,10,165
+SKU1048,Biscuit Family Pack - Variant 5,Apex Wholesale Traders,7,7.4,2,79
+SKU1049,Dishwash Gel 500ml - Variant 5,Bharat Home & Mart Supply,36,2.8,3,108
+SKU1050,Notebook A4 - Variant 5,Deccan Daily Essentials,68,4.9,5,95
+SKU1051,Rice Bag 10kg - Variant 6,Eastern Packaging & Goods,64,8.0,10,590
+SKU1052,Sunflower Oil 1L - Variant 6,Apex Wholesale Traders,53,3.8,7,172
+SKU1053,Toor Dal 1kg - Variant 6,Bharat Home & Mart Supply,29,2.4,2,143
+SKU1054,Bath Soap Pack - Variant 6,Deccan Daily Essentials,14,7.2,3,131
+SKU1055,Detergent Powder 1kg - Variant 6,Eastern Packaging & Goods,81,5.1,5,97
+SKU1056,Toothpaste 150g - Variant 6,Apex Wholesale Traders,41,2.7,3,64
+SKU1057,Tea Dust 500g - Variant 6,Bharat Home & Mart Supply,22,7.5,5,184
+SKU1058,Biscuit Family Pack - Variant 6,Deccan Daily Essentials,96,5.3,10,44
+SKU1059,Dishwash Gel 500ml - Variant 6,Eastern Packaging & Goods,47,3.6,7,139
+SKU1060,Notebook A4 - Variant 6,Apex Wholesale Traders,6,6.1,2,53
+SKU1061,Rice Bag 10kg - Variant 7,Bharat Home & Mart Supply,73,4.9,5,685
+SKU1062,Sunflower Oil 1L - Variant 7,Deccan Daily Essentials,31,2.1,3,156
+SKU1063,Toor Dal 1kg - Variant 7,Eastern Packaging & Goods,35,7.0,7,191
+SKU1064,Bath Soap Pack - Variant 7,Apex Wholesale Traders,64,4.3,5,109
+SKU1065,Detergent Powder 1kg - Variant 7,Bharat Home & Mart Supply,118,5.9,10,163
+SKU1066,Toothpaste 150g - Variant 7,Deccan Daily Essentials,15,5.1,3,86
+SKU1067,Tea Dust 500g - Variant 7,Eastern Packaging & Goods,39,3.0,2,128
+SKU1068,Biscuit Family Pack - Variant 7,Apex Wholesale Traders,58,4.1,7,61
+SKU1069,Dishwash Gel 500ml - Variant 7,Bharat Home & Mart Supply,18,6.2,5,77
+SKU1070,Notebook A4 - Variant 7,Deccan Daily Essentials,49,3.5,3,102
+SKU1071,Rice Bag 10kg - Variant 8,Eastern Packaging & Goods,87,5.4,5,725
+SKU1072,Sunflower Oil 1L - Variant 8,Apex Wholesale Traders,24,8.1,5,141
+SKU1073,Toor Dal 1kg - Variant 8,Bharat Home & Mart Supply,43,2.9,2,154
+SKU1074,Bath Soap Pack - Variant 8,Deccan Daily Essentials,79,4.7,10,92
+SKU1075,Detergent Powder 1kg - Variant 8,Eastern Packaging & Goods,13,6.8,3,148
