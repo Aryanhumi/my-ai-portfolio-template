@@ -6,6 +6,13 @@ client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
 st.title("Invoice Email Extractor")
 
+# Automatically find an active text model on your Groq account
+available_models = [
+    m.id for m in client.models.list().data
+    if "whisper" not in m.id.lower() and "guard" not in m.id.lower()
+]
+selected_model = st.selectbox("Select Active Groq Model:", available_models)
+
 email_text = st.text_area("Paste sample invoice email here:", height=200)
 
 if st.button("Extract & Save to Log"):
@@ -20,7 +27,7 @@ if st.button("Extract & Save to Log"):
         """
 
         response = client.chat.completions.create(
-            model="llama-3.1-8b-instant",
+            model=selected_model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0
         )
@@ -36,4 +43,5 @@ if st.button("Extract & Save to Log"):
         st.info("Saved to log.md!")
     else:
         st.warning("Please paste an email first.")
+
 
